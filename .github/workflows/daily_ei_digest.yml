@@ -1,0 +1,86 @@
+name: Daily Electronic Information Digest
+
+on:
+  schedule:
+    # UTC 23:40 = 北京时间 07:40（预留约 20 分钟缓冲，确保每天 08:00 前完成并送达）
+    - cron: "40 23 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "可选：指定日期 (YYYY-MM-DD)，留空则自动取北京时间当天"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deliver:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Shanghai
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASS: ${{ secrets.SMTP_PASS }}
+      MAIL_TO: ${{ secrets.MAIL_TO }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements-digest.txt"
+
+      - name: Install Chinese fonts for PDF rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+
+      - name: Install Python dependencies and Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-digest.txt
+          playwright install chromium --with-deps
+
+      - name: Determine report date (Asia/Shanghai)
+        id: meta
+        run: |
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            REPORT_DATE="${{ github.event.inputs.date }}"
+          else
+            REPORT_DATE="$(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          fi
+          echo "date=$REPORT_DATE" >> "$GITHUB_OUTPUT"
+          echo "json_path=daily_reports/digest_${REPORT_DATE}.json" >> "$GITHUB_OUTPUT"
+          echo "pdf_path=daily_reports/电子信息前沿简报_${REPORT_DATE}.pdf" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch latest papers & news and summarize with Gemini
+        run: |
+          python scripts/generate_daily_digest.py "${{ steps.meta.outputs.date }}" "${{ steps.meta.outputs.json_path }}"
+
+      - name: Render PDF report
+        run: |
+          python scripts/render_digest_pdf.py "${{ steps.meta.outputs.json_path }}" "${{ steps.meta.outputs.pdf_path }}"
+
+      - name: Commit and push PDF to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ steps.meta.outputs.json_path }}" "${{ steps.meta.outputs.pdf_path }}"
+          if git diff --cached --quiet; then
+            echo "No new changes to commit."
+          else
+            git commit -m "docs(digest): add EI frontier daily PDF (${{ steps.meta.outputs.date }})"
+            git push
+          fi
+
+      - name: Send PDF via email (if SMTP secrets configured)
+        run: |
+          python scripts/send_digest_email.py "${{ steps.meta.outputs.json_path }}" "${{ steps.meta.outputs.pdf_path }}"
