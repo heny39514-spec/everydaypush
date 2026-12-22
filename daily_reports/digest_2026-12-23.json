@@ -1,99 +1,111 @@
 {
   "date": "2026-12-23",
   "title": "电子信息领域前沿日报",
-  "subtitle": "无线通信 · 数字信号处理 · 集成电路与硅光芯片 · 产业趋势研判",
-  "tags": ["6G / ISAC", "语义通信", "AI-RAN", "语音信号处理", "硅光子芯片", "存算一体"],
+  "subtitle": "无线通信 · 数字信号处理 · 集成电路与芯片 · 产业趋势研判",
+  "tags": [
+    "无线射频基础模型",
+    "毫米波雷达校准",
+    "神经语音编解码",
+    "新型存储器",
+    "AI数据中心供电"
+  ],
   "summary": [
-    "6G 学术前沿正加速向「语义通感一体化（SemISAC）」演进，从物理层波形共享迈向任务级语义通信与语义感知的联合优化。",
-    "语音与音频信号处理领域迎来生成式与低时延双突破：流匹配（Flow-Matching）语音增强与可控时延端侧模型成为实时语音 DSP 新热点。",
-    "算力互连瓶颈倒逼「硅光子（SiPh）+ 共封装光学（CPO）」从实验室迈向超大规模 AI 集群商用，III-V 族与硅基异质集成取得关键进展。",
-    "国内 6G 正式进入部省协同试点与真实工业场景试验阶段，全球 3GPP 6G 标准制定时间表明确，产业化进入加速期。"
+    "无线智能化从扩大训练规模转向融合物理知识与工程约束：射频基础模型和小语言模型控制器分别探索信号表征复用与无小区大规模MIMO资源管理。",
+    "毫米波成像与语音通信聚焦底层处理链优化：逆向仿真校准面向硬件相位偏差，流模型语音量化尝试突破传统残差矢量量化的局限。",
+    "半导体产业呈现存储技术与制造方法并进：候选报道涉及国产LPDDR6应用、面向边缘存内计算的Mott-RAM扩展，以及机器学习辅助逆向光刻。",
+    "AI算力扩张使供电动态与系统效率成为重点：实测驱动的GPU负载建模与高压直流供电演进值得联合关注。本期依据所给摘要筛选，论文均为预印本，未据截断摘要推断量化性能。"
   ],
   "papers": [
     {
-      "category": "无线通信 / 6G ISAC",
-      "venue": "arXiv:2609.18305 (eess.SP)",
-      "title": "SemISAC: Semantic Integrated Sensing and Communications",
-      "authors": "Xiaoqi Zhang, J. Andrew Zhang, Zhongqin Wang, Chang Liu, Weijie Yuan, Giuseppe Caire, Geoffrey Ye Li",
-      "innovation": "突破传统通感一体化（ISAC）仅停留在物理层资源共享的局限，提出通用框架 SemISAC，首次将语义通信（SemCom）与语义感知（SemS）统一到同一信息论框架中，并给出端到端及模块化（如 OFDM 可学习时频预编码器）优化方案。",
-      "significance": "由 Geoffrey Ye Li、Giuseppe Caire 等通信领域顶级学者联合提出，为 6G「通感算智」融合提供了理论基石与可工程化路径，对车联网、无人机低空感知与具身智能通信具有重要推动作用。",
-      "url": "https://arxiv.org/abs/2609.18305"
+      "category": "无线通信 / 射频基础模型",
+      "venue": "arXiv:2612.35276v1（eess.SP，2026-12-21）",
+      "title": "UniRadio: Learning Unified RF Foundation Models from Physical and Perceptual Knowledge（融合物理与感知知识的统一射频基础模型）",
+      "authors": "Hao Zhang、Hang Zou、Anis Bara、Brahim Mefgouda、Lina Bariah 等",
+      "innovation": "提出UniRadio统一射频基础模型，将物理与感知知识引入射频表征学习，而非仅依赖更大的预训练数据集或编码器。研究聚焦于从同相/正交采样中提取可复用、反映物理信号属性并能应对接收机损伤的表征。",
+      "significance": "为多任务无线信号理解提供共享表征路线，有望降低不同接收机与任务之间的模型迁移成本。工程价值需进一步通过跨硬件、跨信道测试以及推理资源评估验证。",
+      "url": "https://arxiv.org/abs/2612.35276v1"
     },
     {
-      "category": "车联网 / 智能信号处理",
-      "venue": "arXiv:2609.30891 (eess.SP / cs.AI)",
-      "title": "Adaptive Pilot Selection for Unified Semantic Communication and Semantic Sensing in ISAC",
-      "authors": "Muhammad Abubakar Rashid, Muhammad Hannan Akram, Haejoon Jung, Syed Ali Hassan",
-      "innovation": "面向车联网单一双功能波形同时承担语义图像分割与目标识别/测距的场景，设计了基于深度学习解码器驱动的 OFDM 网格自适应导频选择机制，动态权衡信道估计精度、传输吞吐量与感知准确度。",
-      "significance": "直接解决了高动态无线信道下导频开销与多任务感知精度难以兼顾的痛点，为低信噪比与复杂车载信道下的物理层 AI 算法设计提供了新范式。",
-      "url": "https://arxiv.org/abs/2609.30891"
+      "category": "雷达信号处理 / 毫米波成像",
+      "venue": "arXiv:2612.35312v1（eess.SP，2026-12-21）",
+      "title": "Automatic Calibration for mm-Wave MIMO-SAR Imaging via Inverse Simulation（基于逆向仿真的毫米波MIMO-SAR自动校准）",
+      "authors": "Mohamed Saleh、Matthias Kahl、Muhammad Sabir Sultan Nawaz、Peter Haring Bolívar、Andreas Kolb",
+      "innovation": "探索通过逆向仿真实现毫米波多输入多输出合成孔径雷达的自动校准，针对硬件引入的相位偏差展开研究。其出发点是缓解传统校准对理想散射体及其距离、倾角等精确先验信息的依赖。",
+      "significance": "校准精度直接影响高分辨率雷达成像质量，该方向具有降低部署与维护负担的潜力。后续应重点考察非理想标定目标、噪声和硬件漂移条件下的稳定性。",
+      "url": "https://arxiv.org/abs/2612.35312v1"
     },
     {
-      "category": "语音 DSP / 生成式增强",
-      "venue": "arXiv (eess.AS / cs.SD)",
-      "title": "MaRFlow: Observation-Mediated and Recursive Multiplicative–Additive Velocity Factorization for Flow-Matching Speech Enhancement",
-      "authors": "Adhiraj Banerjee",
-      "innovation": "将前沿的流匹配（Flow-Matching）生成范式引入语音增强任务，提出观测介导与递归乘加混合速度分解机制，在复杂非平稳噪声环境下显著提升语音还原度与听感质量。",
-      "significance": "代表了实时语音增强从传统谱减/维纳滤波、判别式神经网络向高效生成式模型演进的最新方向，与轻量端侧语音 DSP 模型形成互补。",
-      "url": "https://arxiv.org/list/eess.AS/recent"
+      "category": "无线通信 / 智能资源分配",
+      "venue": "arXiv:2612.34924v1（eess.SP，2026-12-21）",
+      "title": "A Small-Language-Model Controller for Multi-Constraint Power Allocation in Cell-Free mMIMO（面向无小区大规模MIMO多约束功率分配的小语言模型控制器）",
+      "authors": "Irched Chafaa、Giacomo Bacci、Luca Sanguinetti",
+      "innovation": "提出面向无小区大规模MIMO上下行联合功率分配的学习框架，同时考虑功率预算、服务质量、前传容量与能效约束。通过引入小语言模型控制器，探索兼顾可扩展性、多约束适应能力和可解释性的资源管理方式。",
+      "significance": "该研究将语言模型应用从交互层推进到无线网络控制层，为6G分布式接入网络提供研究思路。落地前仍需验证约束满足率、控制时延以及未见网络状态下的可靠性。",
+      "url": "https://arxiv.org/abs/2612.34924v1"
     },
     {
-      "category": "语音 DSP / 低时延端侧",
-      "venue": "arXiv (eess.AS)",
-      "title": "Latency Controllable Speech Enhancement & CA2D Learned Speech Compression",
-      "authors": "Hiroshi Sato, Takafumi Moriya, Marc Delcroix 等；Yuhan Liu, Li Song 等",
-      "innovation": "前者探索实时神经语音增强中的算法时延可控机制，支持按端侧算力与通信场景灵活调节延迟与去噪质量；后者（CA2D）借鉴二维图像压缩思想对复数 STFT 时频场进行内容自适应建模，实现超低码率语音编码。",
-      "significance": "直击实时语音通信、助听器与端侧智能终端对低 RTF（实时率）与低带宽的双重刚性约束，具备极强的工程落地价值。",
-      "url": "https://arxiv.org/list/eess.AS/recent"
+      "category": "语音DSP / 神经编解码",
+      "venue": "arXiv:2612.34177v1（eess.AS，2026-12-21）",
+      "title": "FlowVQ: A Flow-based Speech Quantification and Reconstruction Method for Neural Codec in Speech Communication（面向语音通信神经编解码的流模型量化与重建方法）",
+      "authors": "Yifan Liao、Gang Li、Chenyu Liu、Xingwei Sun、Yadong Niu 等",
+      "innovation": "提出基于流模型的语音量化与重建方法，针对主流残差矢量量化逐级最近邻分配可能造成的带宽利用不足和累积量化误差，探索生成式特征空间处理路线。",
+      "significance": "为低码率语音通信中的音质与带宽权衡提供新的研究方向。实际部署价值需要结合端到端时延、计算量、丢包鲁棒性和终端功耗共同评估，不能仅依据重建质量判断。",
+      "url": "https://arxiv.org/abs/2612.34177v1"
     },
     {
-      "category": "光电子芯片 / AI 硬件",
-      "venue": "IEEE / MIT FUTUR-IC 成果进展",
-      "title": "III-V 族硅基异质集成与光电共封装（Electronic-Photonic Co-Integration）突破",
-      "authors": "Hewlett Packard Labs、MIT FUTUR-IC 等联合研究团队",
-      "innovation": "通过在绝缘体上硅（SOI）晶圆上异质集成 III-V 族化合物半导体，将片上激光器、光放大器与调制器直接嵌入硅光平台；同时依托先进光耦合器实现电子芯片与光子层的单封装紧耦合，互连密度突破 1 Pbps/mm²。",
-      "significance": "直面 AI 算力集群的铜互连「功耗墙」与「带宽墙」，推动晶圆级光学神经网络（ONN）和共封装光学（CPO）走向规模商用。",
-      "url": "https://ieeexplore.ieee.org/"
+      "category": "AI硬件 / 数据中心电力系统",
+      "venue": "arXiv:2612.34974v1（eess.SY，2026-12-21）",
+      "title": "Measurement-Driven Configurable Load Power Profiles for AI Data Centers（面向AI数据中心的实测驱动可配置负载功率曲线）",
+      "authors": "Rui Kong、Subham Sahoo",
+      "innovation": "利用实测数据生成可配置GPU工作负载功率曲线，在保留真实负载波动特征的同时支持需求调整。该方法旨在弥补理想周期信号过度简化、原始测量数据又不易灵活配置的问题。",
+      "significance": "可为AI数据中心动态响应研究提供更贴近实际且便于调节的负载激励。其应用价值在于支持供电系统设计与控制验证，而非直接提升GPU计算性能。",
+      "url": "https://arxiv.org/abs/2612.34974v1"
     }
   ],
   "news": [
     {
-      "category": "国家政策与 6G 试验",
-      "source": "工信部 / 新华网 / 经济观察报",
-      "headline": "工信部启动 6G 部省协同试点，武汉 6G 工业场景技术试验正式落地",
-      "summary": "工业和信息化部正式启动 6G 创新发展部省协同试点，北京、上海、浙江、广东、江苏、安徽、湖北、河北八省市入选；2026 年 12 月，由工信部统筹的 6G 工业场景技术试验在武汉启动，依托真实工厂环境检验 6G 在工业控制、智能物流与数字孪生中的性能表现。同时业界明确 3GPP 首版 6G 标准初稿预计 2027 年完成、2028 年底冻结、2030 年前后规模商用。"
+      "category": "半导体 / 存储产业",
+      "source": "IEEE Spectrum",
+      "headline": "国产LPDDR6进入消费终端，存储产业竞争向高端产品延伸",
+      "summary": "据候选报道，小米一款18 Fold手机采用长鑫存储的LPDDR6 DRAM，报道将其视为中国存储产业发展的重要节点。该进展提示国产存储竞争正在向先进移动内存延伸，但不能据此推断其整体产能、良率或全球份额。"
     },
     {
-      "category": "国际产业联盟 / AI-RAN",
-      "source": "AI-RAN Alliance / 6G Flagship",
-      "headline": "AI-RAN 联盟发布参考架构蓝图，6G-ROCKET 原型验证冲击 2 倍频谱效率",
-      "summary": "由英伟达、高通、诺基亚、爱立信、联发科等领衔的 AI-RAN 联盟发布新一代参考架构，将基站从单一信号处理节点升级为兼具无线通信与边缘 AI 推理的异构计算节点。芬兰 6G-ROCKET 项目正基于 GPU 加速平台搭建物理层 AI 原型验证床，目标通过端到端机器学习将频谱效率提升最高 2 倍，并支撑具身智能机器人等「物理 AI」亚毫秒级控制。"
+      "category": "新型存储 / 边缘AI",
+      "source": "EE Times",
+      "headline": "Mottronix携手CEA-Leti，推动Mott-RAM向1 Mbit规模扩展",
+      "summary": "Mottronix寻求借助CEA-Leti将Mott-RAM扩展至1 Mbit，定位于低功耗边缘存内计算，而非数据中心。该动向体现出新型存储器通过特定应用寻找落地切口；容量扩展目标并不等同于已经实现量产。"
     },
     {
-      "category": "核心芯片与基带架构",
-      "source": "2026 全球 6G 发展大会 / 观察者网",
-      "headline": "存算一体 6G 基带芯片与千级大规模天线阵列（ELAA）集中亮相",
-      "summary": "针对 6G 超大带宽与 AI 原生带来的基带算力瓶颈，清华大学等科研团队加速推进「存算一体通信基带信号处理新架构及芯片实现」；国内 U6G（6.425–7.125 GHz）射频前端模组实现量产适配，千级天线单元 ELAA 原型样机与紫金山实验室 Tbps 级光子太赫兹、无蜂窝（Cell-Free）外场试验持续刷新速率与低空覆盖指标。"
+      "category": "AI基础设施 / 功率电子",
+      "source": "EE Times",
+      "headline": "AI机柜负载逼近兆瓦级，供电架构探索向800 V直流演进",
+      "summary": "在PCIM Asia New Delhi相关报道中，英飞凌专家介绍了AI数据中心从48 V向800 V直流演进，以及供电环节进一步靠近GPU的趋势，背景是机柜负载接近1 MW。这意味着供配电架构与近芯片电源转换的重要性上升，但报道不代表全行业已经完成切换。"
     },
     {
-      "category": "半导体与光互连",
-      "source": "DIGITIMES / IDTechEx",
-      "headline": "英伟达、博通等加速导入共封装光学（CPO），硅光子成半导体增长最快赛道之一",
-      "summary": "随着大模型训练与推理集群规模持续扩张，传统铜缆互连功耗逼近极限。头部交换机与芯片大厂已将硅光子与共封装光学（CPO）纳入 InfiniBand 及高速以太网交换架构路线图，大幅降低机柜级能耗，带动光芯片、先进封装与测试产业链全面升温。"
+      "category": "半导体制造 / 智能光刻",
+      "source": "Semiconductor Engineering",
+      "headline": "单调机器学习被用于改进全芯片逆向光刻",
+      "summary": "候选报道讨论以单调机器学习替代规则表，目标是改善全芯片逆向光刻中的晶圆均匀性。该方向体现出制造优化向受约束的数据驱动方法演进；所给摘要未披露具体工艺节点、改善幅度或量产验证结果。"
+    },
+    {
+      "category": "卫星通信 / 网络优化",
+      "source": "Phys.org Tech",
+      "headline": "研究提出最优卫星密度数学方法，强调扩容与干扰的权衡",
+      "summary": "韩国三所高校的研究团队提出确定最优卫星密度的数学方法，以提升网络性能。报道指出，卫星数量增加可能加剧相互干扰，因此部署规模并非越大越好；该结果为星座规划引入容量与干扰联合评估的思路。"
     }
   ],
   "outlook": [
     {
-      "title": "从「数据管道」到「通感算智一体」：物理层 AI 与语义通信成为必争高地",
-      "analysis": "2026 年底的论文与产业动向高度一致：单纯追求更高阶调制或更大带宽已逼近香农极限，下一代电子信息系统的核心增量来自「物理层机器学习 + 语义通信 + 通感一体化」。对于信号与信息处理方向的研究者而言，结合无线 IQ 信号特征学习、对比学习/自监督微调以及物理先验约束的轻量化算法，正处于学术产出与工程转化的黄金窗口期。"
+      "title": "无线AI的竞争焦点将从模型规模转向物理一致性与约束可靠性",
+      "analysis": "UniRadio与小语言模型功率控制分别关注表征层和决策层，而卫星密度研究进一步说明，无线系统性能不能由模型或节点数量单独决定。建议围绕跨接收机泛化、约束满足率、最坏情形时延与能效建立联合评测，使学习方法的收益能够与实际通信代价对应。"
     },
     {
-      "title": "芯片与底层硬件进入「光电融合 + 存算一体」双轮驱动周期",
-      "analysis": "AI 算力中心和 6G 基站同时遭遇能效瓶颈，倒逼集成电路向高频射频器件（GaAs/GaN/U6G）、存算一体基带芯片及硅光子 CPO 演进。具备「通信/信号算法 + 底层硬件/芯片协同设计」复合背景的工程师与科研人才将持续稀缺。"
+      "title": "AI算力基础设施需要将真实负载、供电架构和存储位置协同设计",
+      "analysis": "实测驱动GPU功率曲线与800 V直流供电趋势共同表明，算力系统优化需要从平均功耗推进到动态负载与供电响应协同分析。与此同时，面向边缘的Mott-RAM探索提示存储路线应按应用场景分化；产业机会可能分布于电源转换、负载建模和低功耗存内计算，但不能把单一器件进展直接等同于系统级收益。"
     },
     {
-      "title": "端侧实时 DSP 迈向「低时延可控 + 轻量化生成式模型」融合",
-      "analysis": "在语音增强、音频编码与穿戴/具身智能交互场景中，传统 DSP（谱减/维纳/波束成形）提供确定性与超低算力下限，而流匹配、复数时频域轻量神经网络提供复杂非平稳噪声下的听感上限。将二者深度融合并在端侧实现可控时延推理，将成为消费电子与通信终端的核心竞争力。"
+      "title": "物理约束与自动校准有望成为工程AI的重要落地接口",
+      "analysis": "毫米波逆向仿真校准与单调机器学习逆向光刻虽分属成像和制造，却都体现出以领域约束指导数据驱动优化的方向。科研上宜重点研究参数可辨识性、模型失配和分布外工况，并将校准开销、维护成本与验证成本纳入评价，避免只报告离线精度而忽略工程可用性。"
     }
   ]
 }
