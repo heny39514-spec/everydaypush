@@ -1,99 +1,101 @@
 {
   "date": "2026-12-23",
   "title": "电子信息领域前沿日报",
-  "subtitle": "无线通信 · 数字信号处理 · 集成电路与硅光芯片 · 产业趋势研判",
-  "tags": ["6G / ISAC", "语义通信", "AI-RAN", "语音信号处理", "硅光子芯片", "存算一体"],
+  "subtitle": "无线通信 · 数字信号处理 · 集成电路与芯片 · 产业趋势研判",
+  "tags": [
+    "arXiv eess.SP",
+    "arXiv eess.AS",
+    "cs.IT",
+    "IEEE Spectrum",
+    "半导体"
+  ],
   "summary": [
-    "6G 学术前沿正加速向「语义通感一体化（SemISAC）」演进，从物理层波形共享迈向任务级语义通信与语义感知的联合优化。",
-    "语音与音频信号处理领域迎来生成式与低时延双突破：流匹配（Flow-Matching）语音增强与可控时延端侧模型成为实时语音 DSP 新热点。",
-    "算力互连瓶颈倒逼「硅光子（SiPh）+ 共封装光学（CPO）」从实验室迈向超大规模 AI 集群商用，III-V 族与硅基异质集成取得关键进展。",
-    "国内 6G 正式进入部省协同试点与真实工业场景试验阶段，全球 3GPP 6G 标准制定时间表明确，产业化进入加速期。"
+    "本期自动抓取了 24 篇最新电子信息方向 arXiv 论文与 20 条行业资讯。",
+    "当前运行于基础抓取回退模式；在 GitHub 仓库 Secrets 中配置 GEMINI_API_KEY 即可启用中文深度总结与前景研判。"
   ],
   "papers": [
     {
-      "category": "无线通信 / 6G ISAC",
-      "venue": "arXiv:2609.18305 (eess.SP)",
-      "title": "SemISAC: Semantic Integrated Sensing and Communications",
-      "authors": "Xiaoqi Zhang, J. Andrew Zhang, Zhongqin Wang, Chang Liu, Weijie Yuan, Giuseppe Caire, Geoffrey Ye Li",
-      "innovation": "突破传统通感一体化（ISAC）仅停留在物理层资源共享的局限，提出通用框架 SemISAC，首次将语义通信（SemCom）与语义感知（SemS）统一到同一信息论框架中，并给出端到端及模块化（如 OFDM 可学习时频预编码器）优化方案。",
-      "significance": "由 Geoffrey Ye Li、Giuseppe Caire 等通信领域顶级学者联合提出，为 6G「通感算智」融合提供了理论基石与可工程化路径，对车联网、无人机低空感知与具身智能通信具有重要推动作用。",
-      "url": "https://arxiv.org/abs/2609.18305"
+      "category": "信号处理 / 无线通信",
+      "venue": "arXiv:2612.35503v1 (eess.SP, 2026-12-21)",
+      "title": "Carrier-Frequency Tuning Versus Antenna Placement Optimization in Pinching-Antenna Systems",
+      "authors": "Saeid Pakravan, Imene Trigui, Wessam Ajib, Wei-Ping Zhu",
+      "innovation": "This paper investigates whether carrier-frequency tuning can replace optimal antenna placement in a single-user pinching-antenna system with an arbitrary number of antennas. For a fixed antenna layout, the common carrier frequency is optimized within a prescribed tuning range, and the resulting channel gain is compared with that achieved by globally optimal antenna placement at a reference frequency. Accounting for the frequency dependence of both propagation phases and free-space path loss, we…",
+      "significance": "（未配置 GEMINI_API_KEY 或调用失败，当前为原始摘要直出模式；配置 Secret 后将自动生成中文深度解读。）",
+      "url": "https://arxiv.org/abs/2612.35503v1"
     },
     {
-      "category": "车联网 / 智能信号处理",
-      "venue": "arXiv:2609.30891 (eess.SP / cs.AI)",
-      "title": "Adaptive Pilot Selection for Unified Semantic Communication and Semantic Sensing in ISAC",
-      "authors": "Muhammad Abubakar Rashid, Muhammad Hannan Akram, Haejoon Jung, Syed Ali Hassan",
-      "innovation": "面向车联网单一双功能波形同时承担语义图像分割与目标识别/测距的场景，设计了基于深度学习解码器驱动的 OFDM 网格自适应导频选择机制，动态权衡信道估计精度、传输吞吐量与感知准确度。",
-      "significance": "直接解决了高动态无线信道下导频开销与多任务感知精度难以兼顾的痛点，为低信噪比与复杂车载信道下的物理层 AI 算法设计提供了新范式。",
-      "url": "https://arxiv.org/abs/2609.30891"
+      "category": "信号处理 / 无线通信",
+      "venue": "arXiv:2612.35391v1 (eess.SP, 2026-12-21)",
+      "title": "Touch Has Memory: Learning Shared Response Models for Few-Shot Calibration of Soft Tactile Sensors",
+      "authors": "Gongbo Yang, Saeid Soltanian, Amir Servati, Peyman Servati",
+      "innovation": "Maintaining accurate force estimation continuously after calibration is challenging for soft tactile sensors, whose responses vary across sensors and depend on loading history. For large-scale manufacturing, the challenge is to capture these history-dependent responses with expressive models while keeping local calibration effort low. We present a few-shot calibration framework that separates shared response modeling from local output calibration. We use four response models: static, path-depen…",
+      "significance": "（未配置 GEMINI_API_KEY 或调用失败，当前为原始摘要直出模式；配置 Secret 后将自动生成中文深度解读。）",
+      "url": "https://arxiv.org/abs/2612.35391v1"
     },
     {
-      "category": "语音 DSP / 生成式增强",
-      "venue": "arXiv (eess.AS / cs.SD)",
-      "title": "MaRFlow: Observation-Mediated and Recursive Multiplicative–Additive Velocity Factorization for Flow-Matching Speech Enhancement",
-      "authors": "Adhiraj Banerjee",
-      "innovation": "将前沿的流匹配（Flow-Matching）生成范式引入语音增强任务，提出观测介导与递归乘加混合速度分解机制，在复杂非平稳噪声环境下显著提升语音还原度与听感质量。",
-      "significance": "代表了实时语音增强从传统谱减/维纳滤波、判别式神经网络向高效生成式模型演进的最新方向，与轻量端侧语音 DSP 模型形成互补。",
-      "url": "https://arxiv.org/list/eess.AS/recent"
+      "category": "信号处理 / 无线通信",
+      "venue": "arXiv:2612.35312v1 (eess.SP, 2026-12-21)",
+      "title": "Automatic Calibration for mm-Wave MIMO-SAR Imaging via Inverse Simulation",
+      "authors": "Mohamed Saleh, Matthias Kahl, Muhammad Sabir Sultan Nawaz, Peter Haring Bolívar, Andreas Kolb",
+      "innovation": "Millimeter-wave multiple-input multiple-output synthetic aperture radar (MIMO-SAR) systems enable high-resolution non-invasive imaging but require precise system calibration to mitigate hardware-induced phase offsets. Conventional calibration techniques typically rely on a measurement of an idealized scatterer such as a metallic plate as calibration target. The analytical compensation factors applied during calibration require precise prior knowledge of the target's distance, tilt, and scatteri…",
+      "significance": "（未配置 GEMINI_API_KEY 或调用失败，当前为原始摘要直出模式；配置 Secret 后将自动生成中文深度解读。）",
+      "url": "https://arxiv.org/abs/2612.35312v1"
     },
     {
-      "category": "语音 DSP / 低时延端侧",
-      "venue": "arXiv (eess.AS)",
-      "title": "Latency Controllable Speech Enhancement & CA2D Learned Speech Compression",
-      "authors": "Hiroshi Sato, Takafumi Moriya, Marc Delcroix 等；Yuhan Liu, Li Song 等",
-      "innovation": "前者探索实时神经语音增强中的算法时延可控机制，支持按端侧算力与通信场景灵活调节延迟与去噪质量；后者（CA2D）借鉴二维图像压缩思想对复数 STFT 时频场进行内容自适应建模，实现超低码率语音编码。",
-      "significance": "直击实时语音通信、助听器与端侧智能终端对低 RTF（实时率）与低带宽的双重刚性约束，具备极强的工程落地价值。",
-      "url": "https://arxiv.org/list/eess.AS/recent"
+      "category": "信号处理 / 无线通信",
+      "venue": "arXiv:2612.35276v1 (eess.SP, 2026-12-21)",
+      "title": "UniRadio: Learning Unified RF Foundation Models from Physical and Perceptual Knowledge",
+      "authors": "Hao Zhang, Hang Zou, Anis Bara, Brahim Mefgouda, Lina Bariah 等",
+      "innovation": "Recent radio-frequency (RF) foundation models have emphasized larger pre-training datasets and encoder architectures, primarily using self-supervised learning objectives. These models aim to learn reusable representations of in-phase/quadrature (IQ) samples for diverse signal understanding tasks. A key challenge is to learn representations that capture physical signal properties and that are robust to receiver impairments. In this paper, we propose UniRadio, a unified RF foundation model that l…",
+      "significance": "（未配置 GEMINI_API_KEY 或调用失败，当前为原始摘要直出模式；配置 Secret 后将自动生成中文深度解读。）",
+      "url": "https://arxiv.org/abs/2612.35276v1"
     },
     {
-      "category": "光电子芯片 / AI 硬件",
-      "venue": "IEEE / MIT FUTUR-IC 成果进展",
-      "title": "III-V 族硅基异质集成与光电共封装（Electronic-Photonic Co-Integration）突破",
-      "authors": "Hewlett Packard Labs、MIT FUTUR-IC 等联合研究团队",
-      "innovation": "通过在绝缘体上硅（SOI）晶圆上异质集成 III-V 族化合物半导体，将片上激光器、光放大器与调制器直接嵌入硅光平台；同时依托先进光耦合器实现电子芯片与光子层的单封装紧耦合，互连密度突破 1 Pbps/mm²。",
-      "significance": "直面 AI 算力集群的铜互连「功耗墙」与「带宽墙」，推动晶圆级光学神经网络（ONN）和共封装光学（CPO）走向规模商用。",
-      "url": "https://ieeexplore.ieee.org/"
+      "category": "信号处理 / 无线通信",
+      "venue": "arXiv:2612.35103v1 (eess.SP, 2026-12-21)",
+      "title": "Robust Cross Subject EEG Decoding via Distributional Variance Modeling",
+      "authors": "Tiehang Duan, Al Zadid Sultan Bin Habib, Donald A. Adjeroh, Cui Tao, Dongxiao Zhu",
+      "innovation": "Latest progresses in brain computer interfaces (BCI) highlights the potential of deep learning for accurate interpretation of brain signals. The current challenges for further improvement of decoding performance involve: 1) substantial variability in signal patterns across different subjects which significantly impacts the model's performance on signals from unseen subjects; 2) unidentified sources of noise and corruptions pose challenge towards the robustness and generalization ability of the…",
+      "significance": "（未配置 GEMINI_API_KEY 或调用失败，当前为原始摘要直出模式；配置 Secret 后将自动生成中文深度解读。）",
+      "url": "https://arxiv.org/abs/2612.35103v1"
     }
   ],
   "news": [
     {
-      "category": "国家政策与 6G 试验",
-      "source": "工信部 / 新华网 / 经济观察报",
-      "headline": "工信部启动 6G 部省协同试点，武汉 6G 工业场景技术试验正式落地",
-      "summary": "工业和信息化部正式启动 6G 创新发展部省协同试点，北京、上海、浙江、广东、江苏、安徽、湖北、河北八省市入选；2026 年 12 月，由工信部统筹的 6G 工业场景技术试验在武汉启动，依托真实工厂环境检验 6G 在工业控制、智能物流与数字孪生中的性能表现。同时业界明确 3GPP 首版 6G 标准初稿预计 2027 年完成、2028 年底冻结、2030 年前后规模商用。"
+      "category": "行业要闻",
+      "source": "IEEE Spectrum",
+      "headline": "AI’s Next New Thing Could Be an Old Idea",
+      "summary": "In 2017, a paper transformed the AI industry by introducing the transformer. This software building block is now central to large language models and therefore chatbots (it’s the T in ChatGPT). At the time, the standard for processing data sequences such as text was a method called recurrence. According to that 2017 paper, transformers allowed for “dispensing with recurrence…entirely.” But recent…"
     },
     {
-      "category": "国际产业联盟 / AI-RAN",
-      "source": "AI-RAN Alliance / 6G Flagship",
-      "headline": "AI-RAN 联盟发布参考架构蓝图，6G-ROCKET 原型验证冲击 2 倍频谱效率",
-      "summary": "由英伟达、高通、诺基亚、爱立信、联发科等领衔的 AI-RAN 联盟发布新一代参考架构，将基站从单一信号处理节点升级为兼具无线通信与边缘 AI 推理的异构计算节点。芬兰 6G-ROCKET 项目正基于 GPU 加速平台搭建物理层 AI 原型验证床，目标通过端到端机器学习将频谱效率提升最高 2 倍，并支撑具身智能机器人等「物理 AI」亚毫秒级控制。"
+      "category": "行业要闻",
+      "source": "IEEE Spectrum",
+      "headline": "IEEE Virtual Career Fair Connected 11,000 Engineers With Jobs",
+      "summary": "For engineering graduates and experienced professionals alike, finding the right career opportunity often depends on access to employers, professional networks, and information about international job listings. Geographical boundaries and time zones can limit connections between talented individuals and organizations looking to recruit them. To address the challenge, IEEE held its first virtual G…"
     },
     {
-      "category": "核心芯片与基带架构",
-      "source": "2026 全球 6G 发展大会 / 观察者网",
-      "headline": "存算一体 6G 基带芯片与千级大规模天线阵列（ELAA）集中亮相",
-      "summary": "针对 6G 超大带宽与 AI 原生带来的基带算力瓶颈，清华大学等科研团队加速推进「存算一体通信基带信号处理新架构及芯片实现」；国内 U6G（6.425–7.125 GHz）射频前端模组实现量产适配，千级天线单元 ELAA 原型样机与紫金山实验室 Tbps 级光子太赫兹、无蜂窝（Cell-Free）外场试验持续刷新速率与低空覆盖指标。"
+      "category": "行业要闻",
+      "source": "IEEE Spectrum",
+      "headline": "China’s Memory-Chip Makers Will Take on the World in 2027",
+      "summary": "In September, Chinese electronics maker Xiaomi began selling a version of its premium 18 Fold smartphone , which uses an advanced memory from Chinese memory maker CXMT. It’s the first consumer electronics device anywhere with such a memory, called LPDDR6 DRAM, and a milestone in the Chinese memory industry’s decades-long journey. Prior to 2016, Chinese companies weren’t at all relevant in the glo…"
     },
     {
-      "category": "半导体与光互连",
-      "source": "DIGITIMES / IDTechEx",
-      "headline": "英伟达、博通等加速导入共封装光学（CPO），硅光子成半导体增长最快赛道之一",
-      "summary": "随着大模型训练与推理集群规模持续扩张，传统铜缆互连功耗逼近极限。头部交换机与芯片大厂已将硅光子与共封装光学（CPO）纳入 InfiniBand 及高速以太网交换架构路线图，大幅降低机柜级能耗，带动光芯片、先进封装与测试产业链全面升温。"
+      "category": "行业要闻",
+      "source": "IEEE Spectrum",
+      "headline": "Companies Race to Make Their Cochlear Implants Invisible",
+      "summary": "When Derek Barlow was first told he needed cochlear implants 15 years ago, his reaction was emphatic. “Nope, I’m not going to wear that thing on my head,” Barlow remembers thinking. “I’m too prideful.” Cochlear implants have transformed the lives of hundreds of thousands of people with hearing loss. Microphones worn behind the ear capture sound, which processors convert into signals sent to elect…"
+    },
+    {
+      "category": "行业要闻",
+      "source": "IEEE Spectrum",
+      "headline": "California Compels Big Tech to Label Media to Reveal Deepfakes",
+      "summary": "Generative AI has led to a global blight of deepfake media. In 2025, deepfake video impersonation scams on social media cost consumers and businesses an estimated US $1.73 billion , cybersecurity firm Surfshark says. The chairman of an Italian private bank mistakenly transferred € 95 million (US $107 million) in one recent case. The technology is so easy to use that schoolchildren bully each othe…"
     }
   ],
   "outlook": [
     {
-      "title": "从「数据管道」到「通感算智一体」：物理层 AI 与语义通信成为必争高地",
-      "analysis": "2026 年底的论文与产业动向高度一致：单纯追求更高阶调制或更大带宽已逼近香农极限，下一代电子信息系统的核心增量来自「物理层机器学习 + 语义通信 + 通感一体化」。对于信号与信息处理方向的研究者而言，结合无线 IQ 信号特征学习、对比学习/自监督微调以及物理先验约束的轻量化算法，正处于学术产出与工程转化的黄金窗口期。"
-    },
-    {
-      "title": "芯片与底层硬件进入「光电融合 + 存算一体」双轮驱动周期",
-      "analysis": "AI 算力中心和 6G 基站同时遭遇能效瓶颈，倒逼集成电路向高频射频器件（GaAs/GaN/U6G）、存算一体基带芯片及硅光子 CPO 演进。具备「通信/信号算法 + 底层硬件/芯片协同设计」复合背景的工程师与科研人才将持续稀缺。"
-    },
-    {
-      "title": "端侧实时 DSP 迈向「低时延可控 + 轻量化生成式模型」融合",
-      "analysis": "在语音增强、音频编码与穿戴/具身智能交互场景中，传统 DSP（谱减/维纳/波束成形）提供确定性与超低算力下限，而流匹配、复数时频域轻量神经网络提供复杂非平稳噪声下的听感上限。将二者深度融合并在端侧实现可控时延推理，将成为消费电子与通信终端的核心竞争力。"
+      "title": "启用 Gemini API 获取每日中文趋势研判",
+      "analysis": "在 GitHub Repository Settings → Secrets and variables → Actions 中添加 GEMINI_API_KEY，下次定时运行将自动完成中文翻译、核心创新提炼与行业前景分析。"
     }
   ]
 }
