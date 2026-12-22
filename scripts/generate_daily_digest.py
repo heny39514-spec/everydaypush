@@ -150,14 +150,8 @@ def fetch_rss_news(per_feed: int = 5) -> list[dict]:
     return results
 
 
-def call_gemini_digest(
-    date_str: str,
-    papers_raw: list[dict],
-    news_raw: list[dict],
-    api_key: str,
-    model: str = "gemini-2.5-flash",
-) -> dict:
-    prompt = f"""你是电子信息领域（无线通信、6G、数字信号处理、语音/雷达信号处理、集成电路与半导体芯片、光电子、AI 硬件）的资深科研与产业情报分析师。
+def _build_digest_prompt(date_str: str, papers_raw: list[dict], news_raw: list[dict]) -> str:
+    return f"""你是电子信息领域（无线通信、6G、数字信号处理、语音/雷达信号处理、集成电路与半导体芯片、光电子、AI 硬件）的资深科研与产业情报分析师。
 今天是 {date_str}（北京时间）。请从下方抓取到的最新 arXiv 论文和电子信息行业新闻中，精选最具推动性与代表性的内容，输出严格符合 Schema 的中文 JSON 简报。
 
 要求：
@@ -208,6 +202,60 @@ JSON Schema：
 {json.dumps(news_raw, ensure_ascii=False, indent=2)}
 """
 
+
+def _parse_json_response(text: str, date_str: str) -> dict:
+    text = text.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    parsed = json.loads(text)
+    parsed["date"] = date_str
+    return parsed
+
+
+def call_openai_digest(
+    date_str: str,
+    papers_raw: list[dict],
+    news_raw: list[dict],
+    api_key: str,
+    base_url: str = "https://api.openai.com/v1",
+    model: str = "gpt-4o-mini",
+) -> dict:
+    prompt = _build_digest_prompt(date_str, papers_raw, news_raw)
+    endpoint = base_url.rstrip("/") + "/chat/completions"
+    payload = {
+        "model": model,
+        "temperature": 0.3,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": "你是一个严谨的电子信息领域科研情报助手，只输出合法 JSON。"},
+            {"role": "user", "content": prompt},
+        ],
+    }
+    req = urllib.request.Request(
+        endpoint,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=90, context=_ssl_context()) as resp:
+        body = json.loads(resp.read().decode("utf-8"))
+
+    text = body["choices"][0]["message"]["content"]
+    return _parse_json_response(text, date_str)
+
+
+def call_gemini_digest(
+    date_str: str,
+    papers_raw: list[dict],
+    news_raw: list[dict],
+    api_key: str,
+    model: str = "gemini-2.5-flash",
+) -> dict:
+    prompt = _build_digest_prompt(date_str, papers_raw, news_raw)
     endpoint = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
         f"{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
@@ -228,13 +276,8 @@ JSON Schema：
     with urllib.request.urlopen(req, timeout=90, context=_ssl_context()) as resp:
         body = json.loads(resp.read().decode("utf-8"))
 
-    text = body["candidates"][0]["content"]["parts"][0]["text"].strip()
-    if text.startswith("```"):
-        text = re.sub(r"^```(?:json)?\s*", "", text)
-        text = re.sub(r"\s*```$", "", text)
-    parsed = json.loads(text)
-    parsed["date"] = date_str
-    return parsed
+    text = body["candidates"][0]["content"]["parts"][0]["text"]
+    return _parse_json_response(text, date_str)
 
 
 def build_fallback_digest(date_str: str, papers_raw: list[dict], news_raw: list[dict]) -> dict:
@@ -297,18 +340,30 @@ def main() -> int:
     news_raw = fetch_rss_news(per_feed=5)
     print(f"[INFO] Collected {len(papers_raw)} papers and {len(news_raw)} news items.")
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    openai_base = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").strip() or "https://api.openai.com/v1"
+    openai_model = os.environ.get("OPENAI_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
 
-    if api_key:
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+
+    digest = None
+    if openai_key:
         try:
-            print(f"[INFO] Summarizing with Gemini ({model})...")
-            digest = call_gemini_digest(date_str, papers_raw, news_raw, api_key, model)
+            print(f"[INFO] Summarizing with OpenAI-compatible API ({openai_model} @ {openai_base})...")
+            digest = call_openai_digest(date_str, papers_raw, news_raw, openai_key, openai_base, openai_model)
         except Exception as exc:
-            print(f"[WARN] Gemini API call failed ({exc}); falling back to raw digest.", file=sys.stderr)
-            digest = build_fallback_digest(date_str, papers_raw, news_raw)
-    else:
-        print("[WARN] GEMINI_API_KEY not set; using fallback digest mode.", file=sys.stderr)
+            print(f"[WARN] OpenAI API call failed ({exc}).", file=sys.stderr)
+
+    if digest is None and gemini_key:
+        try:
+            print(f"[INFO] Summarizing with Gemini ({gemini_model})...")
+            digest = call_gemini_digest(date_str, papers_raw, news_raw, gemini_key, gemini_model)
+        except Exception as exc:
+            print(f"[WARN] Gemini API call failed ({exc}).", file=sys.stderr)
+
+    if digest is None:
+        print("[WARN] No LLM API succeeded; using fallback digest mode.", file=sys.stderr)
         digest = build_fallback_digest(date_str, papers_raw, news_raw)
 
     out_json.write_text(json.dumps(digest, ensure_ascii=False, indent=2), encoding="utf-8")
