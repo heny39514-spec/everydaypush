@@ -2,8 +2,8 @@ name: Daily Electronic Information Digest
 
 on:
   schedule:
-    # UTC 23:40 = 北京时间 07:40（预留约 20 分钟缓冲，确保每天 08:00 前完成并送达）
-    - cron: "40 23 * * *"
+    # UTC 23:17 = 北京时间 07:17（避开整点/整十分钟全球任务高峰，确保每天 08:00 前稳定送达）
+    - cron: "17 23 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -19,9 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TZ: Asia/Shanghai
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL || vars.OPENAI_BASE_URL || 'https://api.openai.com/v1' }}
-      OPENAI_MODEL: ${{ secrets.OPENAI_MODEL || vars.OPENAI_MODEL || 'gpt-4o-mini' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
       SMTP_HOST: ${{ secrets.SMTP_HOST }}
