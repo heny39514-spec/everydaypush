@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch latest Electronic Information papers & industry news and summarize into digest JSON via Gemini API."""
+"""Fetch latest Electronic Information papers & industry news and summarize into an undergraduate-friendly Chinese digest JSON."""
 
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def http_get(url: str, timeout: int = 20) -> bytes:
         return resp.read()
 
 
-def clean_text(text: str, max_len: int = 420) -> str:
+def clean_text(text: str, max_len: int = 900) -> str:
     text = re.sub(r"<[^>]+>", " ", text or "")
     text = re.sub(r"\s+", " ", text).strip()
     if len(text) > max_len:
@@ -77,8 +77,8 @@ def fetch_arxiv_papers(per_cat: int = 6) -> list[dict]:
                 if not entry_id or entry_id in seen_ids:
                     continue
                 seen_ids.add(entry_id)
-                title = clean_text(entry.findtext("atom:title", "", ns), 220)
-                summary = clean_text(entry.findtext("atom:summary", "", ns), 500)
+                title = clean_text(entry.findtext("atom:title", "", ns), 240)
+                summary = clean_text(entry.findtext("atom:summary", "", ns), 1000)
                 published = (entry.findtext("atom:published", "", ns) or "")[:10]
                 authors = [
                     (a.findtext("atom:name", "", ns) or "").strip()
@@ -118,7 +118,7 @@ def fetch_rss_news(per_feed: int = 5) -> list[dict]:
                     item.findtext("title")
                     or item.findtext("{http://www.w3.org/2005/Atom}title")
                     or "",
-                    180,
+                    200,
                 )
                 if not title or title in seen_titles:
                     continue
@@ -127,7 +127,7 @@ def fetch_rss_news(per_feed: int = 5) -> list[dict]:
                     item.findtext("description")
                     or item.findtext("{http://www.w3.org/2005/Atom}summary")
                     or "",
-                    400,
+                    600,
                 )
                 link = (
                     item.findtext("link")
@@ -151,46 +151,73 @@ def fetch_rss_news(per_feed: int = 5) -> list[dict]:
 
 
 def _build_digest_prompt(date_str: str, papers_raw: list[dict], news_raw: list[dict]) -> str:
-    return f"""你是电子信息领域（无线通信、6G、数字信号处理、语音/雷达信号处理、集成电路与半导体芯片、光电子、AI 硬件）的资深科研与产业情报分析师。
-今天是 {date_str}（北京时间）。请从下方抓取到的最新 arXiv 论文和电子信息行业新闻中，精选最具推动性与代表性的内容，输出严格符合 Schema 的中文 JSON 简报。
+    return f"""你是一位非常擅长把硬核科研讲得通俗有趣的「电子信息工程专业金牌学长 / 助教」。
+你的读者是**电子信息类本科大学生**（学过《信号与系统》《通信原理》《数字信号处理》《数电/模电》等基础课，正在准备考研复试、做课程项目/毕设或关注就业方向，但看到满篇生僻英文缩写和晦涩学术长句会头大）。
 
-要求：
-1. 全部内容使用流畅、专业、准确的简体中文撰写（论文英文原标题可保留，必要时可在括号中补充中文译名）。
-2. 从候选论文中精选 4-5 篇最具创新性或行业推动力的论文（优先覆盖无线通信/6G、信号处理/语音DSP、芯片/硬件或信息论交叉方向），严格基于提供的候选内容，不要编造不存在的论文或链接。
-3. 从候选新闻中精选 4-5 条电子信息、半导体、通信或芯片相关的重要行业动态，提炼为精炼的中文要闻。
-4. 结合今日论文与新闻，撰写 3 条有深度的「趋势洞察与前景研判」（涵盖技术演进、产业链机会或科研方向建议）。
-5. 严格只输出合法 JSON，不要包含 Markdown 代码块围栏或多余说明。
+今天是 {date_str}（北京时间）。请从下方抓取到的最新 arXiv 论文和行业新闻中，精选最值得大学生了解的内容，输出严格符合 Schema 的简体中文 JSON 简报。
+
+【写作铁律——务必遵守】：
+1. **说人话、打比方、拒绝学术官腔**：
+   - 严禁堆砌未解释的专业黑话！任何前沿英文缩写（如 OTFS、MIMO、ISAC、CPO、ASR、RVQ 等）首次出现时，必须顺手用括号或半句话讲清它是什么。
+   - 严禁出现“未披露性能不作推定”“围绕……展开议题”这类生硬的机器审稿腔。语言要像优秀的科普公众号或学长讲课一样自然、清楚、有画面感。
+2. **前沿论文（精选 4 篇）采用「三步秒懂拆解法」**：
+   - `title`：先写一个通俗易懂的**中文译题**，括号里附上英文原题。
+   - `problem`（**它解决什么痛点？**）：用生活场景或大家熟悉的体验开头（例如高铁上信号断续、嘈杂食堂语音降噪、芯片发热费电），2 句话讲明白以前的技术卡在哪里。
+   - `innovation`（**作者想出了什么妙招？**）：不甩复杂公式，用 2-3 句直白的话把核心思路讲透（让人看完能发出“哦！原来是这个思路”的感叹）。
+   - `course_link`（**课本联动 & 实用启发**）：明确点出这篇论文和本科哪门课的哪个知识点挂钩（比如《通信原理》的 OFDM/多普勒频移/调制解调、《数字信号处理》的 FFT/语谱图/滤波器、《数电》的门电路功耗等），并告诉同学在**考研复试面试、课程设计或选科研方向**时可以怎么借用这个知识点。
+   - 严格基于候选论文内容，不编造不存在的论文或链接。
+3. **每日专业黑话小词典（`glossary`，精选 3 个词）**：
+   - 从今天简报涉及的概念里挑出 3 个最重要的高频专业词/缩写，每个词用“一句人话定义 + 一个接地气的比喻”彻底讲懂，帮大学生每天花 1 分钟攒下硬核词汇量。
+4. **行业要闻（精选 4 条）**：
+   - `summary` 用大白话讲清楚发生了什么事；
+   - `takeaway`（**学子风向标**）：用 1 句话点明这条新闻对电子信息专业同学意味着什么（比如哪个细分岗位需求在涨、哪类芯片/通信技术正在成为风口）。
+5. **专业风向标（`outlook`，写 2-3 条）**：
+   - 结合今日内容，站在本科生「选读研方向 / 准备复试谈资 / 关注就业赛道」的角度给出真诚、接地气的建议。
+6. 严格只输出合法 JSON，不要包含 Markdown 代码块围栏。
 
 JSON Schema：
 {{
   "date": "{date_str}",
-  "title": "电子信息领域前沿日报",
-  "subtitle": "无线通信 · 数字信号处理 · 集成电路与芯片 · 产业趋势研判",
-  "tags": ["关键词1", "关键词2", "关键词3", "关键词4", "关键词5"],
-  "summary": ["今日导读1", "今日导读2", "今日导读3", "今日导读4"],
+  "title": "电子信息前沿日报（大学生易读版）",
+  "subtitle": "每天 5 分钟 · 看懂通信 / 信号处理 / 芯片前沿 · 攒下复试与就业谈资",
+  "tags": ["通俗标签1", "通俗标签2", "通俗标签3", "通俗标签4", "通俗标签5"],
+  "summary": [
+    "今日看点1（一句大白话讲清一个突破或行业大事）",
+    "今日看点2",
+    "今日看点3",
+    "今日看点4"
+  ],
   "papers": [
     {{
-      "category": "细分方向标签",
-      "venue": "arXiv 编号与分类",
-      "title": "论文标题",
+      "category": "细分方向（如：无线通信 / 6G高速波形）",
+      "venue": "arXiv 编号与日期",
+      "title": "接地气的中文标题（English Original Title）",
       "authors": "作者列表",
-      "innovation": "1-2句概括核心创新点",
-      "significance": "1-2句概括技术意义与应用价值",
+      "problem": "用大白话和生活场景讲清楚：以前遇到什么痛点？",
+      "innovation": "用直白易懂的话讲清楚：作者用了什么巧妙思路解决的？",
+      "course_link": "对应本科《某某课》的哪个知识点？复试/做项目有什么启发？",
       "url": "原文链接"
+    }}
+  ],
+  "glossary": [
+    {{
+      "term": "术语缩写与中文名（如：OTFS 正交时频空调制）",
+      "explain": "一句人话定义 + 一个生活比喻，保证大二大三同学秒懂"
     }}
   ],
   "news": [
     {{
-      "category": "新闻分类标签",
+      "category": "新闻分类（如：芯片制造 / AI算力 / 通信产业）",
       "source": "媒体来源",
-      "headline": "中文新闻标题",
-      "summary": "2-3句中文事件概述与影响分析"
+      "headline": "通俗清晰的中文新闻标题",
+      "summary": "2-3句大白话讲清事件来龙去脉",
+      "takeaway": "对电子信息同学的启示（就业/读研/行业趋势）"
     }}
   ],
   "outlook": [
     {{
-      "title": "趋势研判标题",
-      "analysis": "2-3句深度趋势与前景分析"
+      "title": "接地气的建议标题",
+      "analysis": "2-3句面向本科生的读研选方向、复试准备或求职赛道分析"
     }}
   ]
 }}
@@ -225,10 +252,13 @@ def call_openai_digest(
     endpoint = base_url.rstrip("/") + "/chat/completions"
     payload = {
         "model": model,
-        "temperature": 0.3,
+        "temperature": 0.35,
         "response_format": {"type": "json_object"},
         "messages": [
-            {"role": "system", "content": "你是一个严谨的电子信息领域科研情报助手，只输出合法 JSON。"},
+            {
+                "role": "system",
+                "content": "你是电子信息工程专业的金牌助教学长，擅长把前沿论文和芯片通信新闻讲得让本科生一听就懂，且只输出合法 JSON。",
+            },
             {"role": "user", "content": prompt},
         ],
     }
@@ -241,7 +271,7 @@ def call_openai_digest(
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=90, context=_ssl_context()) as resp:
+    with urllib.request.urlopen(req, timeout=110, context=_ssl_context()) as resp:
         body = json.loads(resp.read().decode("utf-8"))
 
     text = body["choices"][0]["message"]["content"]
@@ -263,7 +293,7 @@ def call_gemini_digest(
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.3,
+            "temperature": 0.35,
             "responseMimeType": "application/json",
         },
     }
@@ -273,7 +303,7 @@ def call_gemini_digest(
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=90, context=_ssl_context()) as resp:
+    with urllib.request.urlopen(req, timeout=110, context=_ssl_context()) as resp:
         body = json.loads(resp.read().decode("utf-8"))
 
     text = body["candidates"][0]["content"]["parts"][0]["text"]
@@ -287,11 +317,12 @@ def build_fallback_digest(date_str: str, papers_raw: list[dict], news_raw: list[
             "venue": p["venue"],
             "title": p["title"],
             "authors": p["authors"],
+            "problem": "（未配置大模型 API Key，当前显示原始英文摘要）",
             "innovation": p["abstract"],
-            "significance": "（未配置 GEMINI_API_KEY 或调用失败，当前为原始摘要直出模式；配置 Secret 后将自动生成中文深度解读。）",
+            "course_link": "配置 OPENAI_API_KEY 或 GEMINI_API_KEY 后将自动生成本科课本联动与通俗拆解。",
             "url": p["url"],
         }
-        for p in papers_raw[:5]
+        for p in papers_raw[:4]
     ]
     news = [
         {
@@ -299,24 +330,26 @@ def build_fallback_digest(date_str: str, papers_raw: list[dict], news_raw: list[
             "source": n["source"],
             "headline": n["headline"],
             "summary": n["summary"] or n["url"],
+            "takeaway": "",
         }
-        for n in news_raw[:5]
+        for n in news_raw[:4]
     ]
     return {
         "date": date_str,
-        "title": "电子信息领域前沿日报",
-        "subtitle": "无线通信 · 数字信号处理 · 集成电路与芯片 · 产业趋势研判",
+        "title": "电子信息前沿日报（大学生易读版）",
+        "subtitle": "每天 5 分钟 · 看懂通信 / 信号处理 / 芯片前沿",
         "tags": ["arXiv eess.SP", "arXiv eess.AS", "cs.IT", "IEEE Spectrum", "半导体"],
         "summary": [
             f"本期自动抓取了 {len(papers_raw)} 篇最新电子信息方向 arXiv 论文与 {len(news_raw)} 条行业资讯。",
-            "当前运行于基础抓取回退模式；在 GitHub 仓库 Secrets 中配置 GEMINI_API_KEY 即可启用中文深度总结与前景研判。",
+            "当前为无 API Key 回退模式；配置密钥后将自动生成大学生通俗解读与课本知识点联动。",
         ],
         "papers": papers,
+        "glossary": [],
         "news": news,
         "outlook": [
             {
-                "title": "启用 Gemini API 获取每日中文趋势研判",
-                "analysis": "在 GitHub Repository Settings → Secrets and variables → Actions 中添加 GEMINI_API_KEY，下次定时运行将自动完成中文翻译、核心创新提炼与行业前景分析。",
+                "title": "配置大模型密钥解锁通俗解读",
+                "analysis": "在 GitHub Repository Secrets 中配置 OPENAI_API_KEY 或 GEMINI_API_KEY 即可启用学长级通俗讲解。",
             }
         ],
     }
