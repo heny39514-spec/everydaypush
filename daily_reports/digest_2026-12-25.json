@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-25",
+  "title": "电子信息领域前沿日报",
+  "subtitle": "无线通信 · 数字信号处理 · 集成电路与芯片 · 产业趋势研判",
+  "tags": [
+    "时延—多普勒通信",
+    "低功耗AI硬件",
+    "语音大模型",
+    "计算成像",
+    "光电融合"
+  ],
+  "summary": [
+    "无线通信研究正从波形性能走向实时实现：Zak-OTFS的GPU处理研究聚焦虚拟化无线接入网的算力约束，光学定时驱动微波波束控制则体现光电融合的系统价值。",
+    "AI硬件优化不能只看面积：候选论文揭示Booth内积单元中符号传播的面积与功耗权衡，产业报道则将微流体冷却推向高热密度计算的工程议题。",
+    "语音系统出现两条值得跟踪的路线：以纯文本表示连接冻结文本大模型，以及面向连续音频的流式说话人归属识别，分别探索模型复用与在线交互能力。",
+    "半导体产业竞争进一步延伸至制造、验证和封装协同：单调机器学习用于逆向光刻、西门子围绕Breker的交易布局，以及西班牙光子战略均值得关注。本期判断基于所提供的候选摘要，未披露的性能和商业进展不作推定。"
+  ],
+  "papers": [
+    {
+      "category": "AI芯片 / 低功耗数字电路",
+      "venue": "arXiv:2612.40090v1（eess.SP，2026-12-23）",
+      "title": "Zero-Aware Sign Propagation for Precision-Scalable Booth Inner-Product Units（面向精度可扩展Booth内积单元的零感知符号传播）",
+      "authors": "Mohd Yusuf Khan, Muhammad Yasir Khan, Mohd Faheem Khan, Mohd Tasleem Khan",
+      "innovation": "论文指出，将部分积符号传播至加法树虽然节省面积，却可能因毛刺活动增加功耗；在已布局布线的45纳米、4至32通道单元中，面积减少4%至7%，功耗增加16%至27%。作者据此提出利用单比特零标志的零感知树节点，针对这一功耗问题进行优化。",
+      "significance": "该研究提醒低比特、可变精度神经网络加速器设计者，面积收益并不自动转化为能效收益，应将毛刺功耗纳入实现级评估。候选摘要尚未完整披露新节点的最终收益，其跨工艺和跨工作负载表现仍需进一步核验。",
+      "url": "https://arxiv.org/abs/2612.40090v1"
+    },
+    {
+      "category": "无线通信 / 6G候选波形与并行计算",
+      "venue": "arXiv:2612.40039v1（eess.SP，2026-12-23）",
+      "title": "Marrying Delay-Doppler Waveforms and Parallel Computing: Zak-OTFS on GPUs（融合时延—多普勒波形与并行计算：GPU上的Zak-OTFS）",
+      "authors": "Chung-Hsuan Tung, Junyao Zheng, Shachar Kons, Anton Monk, Robert Calderbank 等",
+      "innovation": "将Zak-OTFS与GPU并行计算结合，把高移动性通信中的接收处理可实现性置于研究核心。研究关注的不仅是利用时延—多普勒信道结构进行检测，也包括虚拟化无线接入网下的严格实时处理约束。",
+      "significance": "其价值在于推动候选波形从链路级性能研究走向可部署的计算架构评估。后续应重点核验端到端处理时延、数据搬运成本与并发负载，而不能仅依据并行计算潜力判断工程成熟度。",
+      "url": "https://arxiv.org/abs/2612.40039v1"
+    },
+    {
+      "category": "语音信号处理 / 大模型接口",
+      "venue": "arXiv:2612.39974v1（eess.AS，2026-12-23）",
+      "title": "SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It（以文本表示连接语音与文本大模型）",
+      "authors": "Yi-Jen Shih, Haohe Liu, Puyuan Peng, David Harwath, Abdelrahman Mohamed",
+      "innovation": "提出SpeechReader，将语音频谱信息编码为名为SpectroText的纯文本序列，使冻结的文本大模型能够直接处理语音表示。该路线尝试区别于依赖大量配对数据、将文本大模型适配至语音表示的常见方法。",
+      "significance": "该研究为复用文本大模型的推理和编辑能力提供了新的接口思路，有望降低对大模型本体进行语音适配的需求。实际价值仍取决于文本表示的信息保真度、序列长度以及外围编解码模块的成本，不能由冻结模型直接推定系统低成本。",
+      "url": "https://arxiv.org/abs/2612.39974v1"
+    },
+    {
+      "category": "统计信号处理 / 计算成像与信息度量",
+      "venue": "arXiv:2612.39460v1（eess.SP，2026-12-23）",
+      "title": "When Image-Optimal Measurements Discard Physics: Separation and Optimal Coded Exposures（图像最优测量何时丢失物理信息：分离与最优编码曝光）",
+      "authors": "João F. C. Mota, Shubham Saxena, Filipe Vilela",
+      "innovation": "在线性传感器、平稳高斯场景及特定参数条件下，闭式计算K个图像最优测量保留的费舍尔信息。摘要指出，在参数跨场景变化较小等条件下，保留的信息比例低于K/N，揭示图像质量目标与物理参数估计目标之间的差异。",
+      "significance": "这为科学相机和计算传感系统提供了重要设计提醒：视觉重建效果好，不代表黏度、热扩散率等物理量估计更准确。相关结论可启发任务驱动的测量与曝光设计，但其适用性必须结合论文的模型假设判断。",
+      "url": "https://arxiv.org/abs/2612.39460v1"
+    },
+    {
+      "category": "语音DSP / 流式多说话人识别",
+      "venue": "arXiv:2612.38703v1（eess.AS，2026-12-23）",
+      "title": "End-to-end Streaming Speaker-Attributed ASR for Continuous Audio（面向连续音频的端到端流式说话人归属语音识别）",
+      "authors": "Abhinav Jain, Soumyajit Mitra, Prabhat Pandey, Mohamed Rizwan Khan, K V Vijay Girish",
+      "innovation": "提出面向连续音频的端到端系统SPARC，研究在音频到达时同步完成转写、说话人归属与时间定位。其问题设定同时覆盖重叠语音、长时录音中的标签一致性和低时延要求，区别于短片段离线处理场景。",
+      "significance": "研究方向贴近实时会议、语音交互和持续监听等应用的系统需求。工程评估应同时考察识别错误、说话人归属错误、长时间标签稳定性与内存增长；候选摘要尚不足以确认其具体性能优势。",
+      "url": "https://arxiv.org/abs/2612.38703v1"
+    }
+  ],
+  "news": [
+    {
+      "category": "光电融合 / 雷达与无线通信",
+      "source": "Phys.org Tech",
+      "headline": "光学定时用于宽频微波波束控制，面向雷达、卫星与无线系统",
+      "summary": "报道介绍利用光学定时在较宽频率范围内保持微波波束指向的研究，应用背景是电子扫描相控阵。该方向体现光子技术参与射频信号分配与波束控制的潜力，但所给摘要未披露具体带宽、指向误差或集成规模。"
+    },
+    {
+      "category": "半导体制造 / AI辅助光刻",
+      "source": "Semiconductor Engineering",
+      "headline": "单调机器学习探索全芯片逆向光刻，目标改善晶圆一致性",
+      "summary": "报道聚焦以单调机器学习替代规则表，改进全芯片逆向光刻并提升晶圆一致性的思路。其产业意义在于将具有约束结构的学习方法引入制造优化，但候选内容未提供量产部署或定量收益证据。"
+    },
+    {
+      "category": "EDA / 芯片验证",
+      "source": "EE Times",
+      "headline": "西门子围绕Breker交易布局，瞄准SoC自研验证基础设施负担",
+      "summary": "报道指出，随着SoC内部交互复杂度提升，芯片企业自建测试基础设施面临更大压力，西门子希望通过围绕Breker的交易将专业能力转化为可复用验证产品。该动向表明系统级验证工具的平台化价值上升，具体交易条款与整合进度未在所给摘要中披露。"
+    },
+    {
+      "category": "光子芯片 / 欧洲半导体产业",
+      "source": "EE Times",
+      "headline": "西班牙阐述光子产业战略，强调与微电子及先进封装协同",
+      "summary": "西班牙SETT总经理Javier Ponce介绍半导体战略，强调在欧洲《芯片法案》2.0相关进程前，将本国光子能力与微电子、先进封装和量子市场相结合。该表态体现以跨技术集成寻找产业定位的思路，但不能据此推定已有新增资金或项目落地。"
+    },
+    {
+      "category": "AI基础设施 / 芯片散热",
+      "source": "IEEE Spectrum",
+      "headline": "高热密度CPU与GPU推动微流体冷却讨论，能效评估需覆盖系统边界",
+      "summary": "这篇由The Lee Company提供的赞助文章讨论微流体技术应对数据中心冷却挑战，并称冷却能耗最高可占数据中心总能耗的40%。随着AI负载提高处理器热负荷，相关方案值得关注，但该比例并非所有数据中心的通用水平，技术效果也需通过独立测试验证。"
+    }
+  ],
+  "outlook": [
+    {
+      "title": "通信竞争正从波形指标延伸至异构计算与光电协同",
+      "analysis": "Zak-OTFS的GPU实现研究与光学定时波束控制报道共同提示，下一代无线系统的瓶颈不仅在空口设计，还在实时计算、数据搬运和宽带射频链路协同。建议科研团队将误码性能、端到端时延、能耗和硬件资源纳入统一评估，避免将单一算法或器件指标直接等同于系统优势。"
+    },
+    {
+      "title": "AI硬件的优化边界应从运算单元扩展到制造、验证与散热",
+      "analysis": "Booth内积单元的面积—功耗反向变化说明，局部结构简化可能被开关活动抵消；微流体冷却报道则提示，芯片功耗还会转化为设施层面的成本。结合逆向光刻与验证工具动态，产业链机会更可能出现在可测量、可验证的跨层协同优化，而非孤立追求面积、峰值算力或单点散热能力。"
+    },
+    {
+      "title": "任务导向表示与长期在线评测将成为信号处理的重要研究主线",
+      "analysis": "计算成像论文揭示图像最优不等于参数估计最优，SpeechReader则尝试重构语音与文本模型之间的表示接口，两者都强调表示必须服务于最终任务。结合连续音频识别需求，建议将任务信息保留、序列开销、时延与长时稳定性共同作为研究指标，并通过消融实验区分表示设计收益与模型规模收益。"
+    }
+  ]
+}
